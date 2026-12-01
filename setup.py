@@ -42,7 +42,7 @@ def find_package_data(where='.', package='', exclude=standard_exclude, exclude_d
                 out.setdefault(package, []).append(prefix+name)
     return out
 
-setup(name='docassemble.HealthcareProxy',
+setup(name='docassemble.MAHealthCareProxy',
       version='0.0.4',
       description='Make a health care proxy. Choose someone you trust to speak for you if you cannot make your own health care choices.',
       long_description=open('README.md', encoding='utf-8').read(),
@@ -50,10 +50,10 @@ setup(name='docassemble.HealthcareProxy',
       author='Mike Carroll & Kisha Wilson',
       author_email='mcarroll11@su.suffolk.edu; kwilson5@su.suffolk.edu',
       license='The MIT License (MIT)',
-      url='https://github.com/SuffolkLITLab/docassemble-HealthcareProxy',
+      url='https://github.com/SuffolkLITLab/docassemble-MAHealthCareProxy',
       packages=find_namespace_packages(),
       install_requires=[],
       zip_safe=False,
-      package_data=find_package_data(where='docassemble/HealthcareProxy/', package='docassemble.HealthcareProxy'),
+      package_data=find_package_data(where='docassemble/MAHealthCareProxy/', package='docassemble.MAHealthCareProxy'),
      )
 

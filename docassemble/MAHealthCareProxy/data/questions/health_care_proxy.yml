@@ -116,7 +116,7 @@ continue button field: review_complete
 ---
 attachment:
   name: Massachusetts health care proxy
-  filename: ma_health_care_proxy
+  filename: ma-health-care-proxy
   variable name: filled_form
   docx template file: ma_health_care_proxy.docx
   valid formats:
