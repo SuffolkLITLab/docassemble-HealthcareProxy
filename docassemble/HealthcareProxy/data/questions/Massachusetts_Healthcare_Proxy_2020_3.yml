@@ -69,9 +69,9 @@ fields:
 ---
 id: agent
 question: Who will speak for you?
-subquestion: Choose an adult you trust. Extra rules apply if you are a patient or live in a care facility.
-  Its operator, administrator, or worker can be your agent only if they are related to you by blood,
-  marriage, or adoption.
+subquestion: |-
+  Choose an adult you trust. A special rule applies if you live in a care facility, get care there as a patient, or have applied to enter it.
+  Someone who runs or works at that facility can be your agent only if you are related by blood, marriage, or adoption.
 fields:
 - Agent’s full name: agent_name
 - Phone number: agent_phone
@@ -112,7 +112,7 @@ review:
 - Edit: my_name
   button: Your name and address · ${ my_name } · ${ my_address }
 - Edit: agent_name
-  button: Your agent · ${ agent_name } · ${ agent_phone }
+  button: Your agent · ${ agent_name } · ${ agent_phone } · ${ agent_street }, ${ agent_city_state_zip }
 - Edit: has_backup
   button: Backup · ${ alternate_name if has_backup else 'None' }
 - Edit: agent_limits
@@ -144,6 +144,9 @@ question: Download your form
 subquestion: |-
   [Download the PDF](${ filled_form.pdf.url_for() }).
 
-  Print the form. Sign and date it in front of two adult witnesses. Have them sign, too. Give copies to your agent and your care team. Neither your agent nor your backup can be a witness. If you cannot physically sign, you can ask someone to sign for you. You and both witnesses must be there.
+  1. Print the form. Choose two adult witnesses. Your agent and backup cannot be witnesses.
+  2. Sign and date it while both witnesses watch. If you cannot sign, tell someone to sign for you while you and both witnesses are there.
+  3. Have both witnesses read the witness statement and sign their names.
+  4. Give copies of the signed form to your agent and care team. Keep one for yourself.
 
   You can use the Back button to change an answer.
