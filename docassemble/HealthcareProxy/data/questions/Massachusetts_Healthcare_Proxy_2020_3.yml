@@ -29,7 +29,6 @@ metadata:
   maturity: testing
   integrated_efiling: false
   integrated_email_filing: false
-  original_form: https://www.mass.gov/doc/download-the-massachusetts-healthcare-proxy-form/download
 ---
 reset:
 - filled_form
@@ -65,7 +64,6 @@ question: What is your name and address?
 fields:
 - Your full name: my_name
 - Your full address: my_address
-- Your Massachusetts county: my_county
 ---
 id: agent
 question: Who will speak for you?
@@ -95,15 +93,12 @@ fields:
 ---
 id: limits
 question: Do you want to limit what your agent can decide?
-subquestion: Leave this blank to let your agent make all health care choices the law allows. Your agent
-  can act when your doctor finds you cannot make or share those choices. You can enter up to 400 characters.
-  If you need more space, use the blank state form and ask for help recording all your wishes. [Get
-  the blank form](https://www.mass.gov/doc/download-the-massachusetts-healthcare-proxy-form/download).
+subquestion: |-
+  You can tell your agent which choices they may make. If you leave this blank, your agent may make any health care choice the law lets you make. You can also edit the Word copy before you sign.
 fields:
 - Limits, if any: agent_limits
   datatype: area
   required: false
-  maxlength: 400
 ---
 id: check answers
 question: Check your answers
@@ -123,30 +118,22 @@ attachment:
   name: Massachusetts health care proxy
   filename: ma_health_care_proxy
   variable name: filled_form
-  pdf template file: ma_health_care_proxy.pdf
-  fields:
-  - my_name: ${ my_name }
-  - my_address: ${ my_address }
-  - my_county: ${ my_county }
-  - agent_name: ${ agent_name }
-  - agent_phone: ${ agent_phone }
-  - agent_street: ${ agent_street }
-  - agent_city_state_zip: ${ agent_city_state_zip }
-  - alternate_name: ${ alternate_name if has_backup else '' }
-  - alternate_phone: ${ alternate_phone if has_backup else '' }
-  - alternate_street: ${ alternate_street if has_backup else '' }
-  - alternate_city_state_zip: ${ alternate_city_state_zip if has_backup else '' }
-  - agent_limits: ${ agent_limits }
+  docx template file: ma_health_care_proxy.docx
+  valid formats:
+    - pdf
+    - docx
 ---
 id: download
 event: form_download
 question: Download your form
 subquestion: |-
-  [Download the PDF](${ filled_form.pdf.url_for() }).
+  [Download the PDF to print](${ filled_form.pdf.url_for() }).
 
-  1. Print the form. Choose two adult witnesses. Your agent and backup cannot be witnesses.
+  [Download the Word file to make changes](${ filled_form.docx.url_for() }).
+
+  1. Read the whole form. Print the copy you want to sign. Choose two adult witnesses. Your agent and backup cannot be witnesses.
   2. Sign and date it while both witnesses watch. If you cannot sign, tell someone to sign for you while you and both witnesses are there.
   3. Have both witnesses read the witness statement and sign their names.
   4. Give copies of the signed form to your agent and care team. Keep one for yourself.
 
-  You can use the Back button to change an answer.
+  You can learn more about [health care proxies from Massachusetts Health Decisions](https://masshealthdecisions.org/health-care-proxy/).
