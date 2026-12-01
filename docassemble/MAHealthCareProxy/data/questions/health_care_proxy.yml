@@ -1,0 +1,140 @@
+---
+metadata:
+  title: Choose a Massachusetts health care agent
+  description: Make a health care proxy. Choose someone you trust to speak for you if you cannot make
+    your own health care choices.
+  short title: Massachusetts health care proxy
+  can_I_use_this_form: Use this if you live in Massachusetts, are at least 18, and can choose your agent
+    now.
+  before_you_start: Ask your agent if they agree. Get their address and phone number. You can also name
+    a backup.
+  when_you_are_finished: Print the form. Sign and date it in front of two adult witnesses. Have them
+    sign, too. Give copies to your agent and your care team.
+  form_titles:
+  - Massachusetts Health Care Proxy Form
+  LIST_topics:
+  - ES-05-01-00-00
+  - ES-05-03-00-00
+  tags:
+  - ES-05-01-00-00
+  - ES-05-03-00-00
+  authors:
+  - Mike Carroll
+  - Kisha Wilson
+  jurisdiction: NAM-US-US+MA
+  languages:
+  - en
+  help_page_url: https://www.mass.gov/info-details/massachusetts-law-about-health-care-proxies-and-living-wills
+  help_page_title: Massachusetts health care proxy law and forms
+  maturity: testing
+  integrated_efiling: false
+  integrated_email_filing: false
+---
+reset:
+- filled_form
+---
+mandatory: true
+code: |-
+  if not eligible_for_form:
+    form_exit
+  my_name
+  agent_name
+  has_backup
+  agent_limits
+  review_complete
+  form_download
+---
+id: check eligibility
+question: Is this form right for you?
+subquestion: Use this form if you are at least 18 and live in Massachusetts. You must be able to choose
+  your agent now. Your agent can speak for you if you cannot make your own health care choices.
+fields:
+- Does this fit your plans?: eligible_for_form
+  datatype: yesnoradio
+---
+id: different form
+event: form_exit
+question: Look at your other options
+subquestion: This form does not fit your answers. [Read more about your options](https://www.mass.gov/info-details/massachusetts-law-about-health-care-proxies-and-living-wills).
+buttons:
+- Exit: exit
+---
+id: your details
+question: What is your name and address?
+fields:
+- Your full name: my_name
+- Your full address: my_address
+---
+id: agent
+question: Who will speak for you?
+subquestion: |-
+  Choose an adult you trust. A special rule applies if you live in a care facility, get care there as a patient, or have applied to enter it.
+  Someone who runs or works at that facility can be your agent only if you are related by blood, marriage, or adoption.
+fields:
+- Agent’s full name: agent_name
+- Phone number: agent_phone
+- Street address: agent_street
+- City, state and ZIP code: agent_city_state_zip
+---
+id: backup
+question: Do you want a backup agent?
+subquestion: Your backup can act if your first agent cannot serve. The same rules apply to both.
+fields:
+- Name a backup agent: has_backup
+  datatype: yesnoradio
+- Full name: alternate_name
+  show if: has_backup
+- Phone number: alternate_phone
+  show if: has_backup
+- Street address: alternate_street
+  show if: has_backup
+- City, state and ZIP code: alternate_city_state_zip
+  show if: has_backup
+---
+id: limits
+question: Do you want to limit what your agent can decide?
+subquestion: |-
+  You can tell your agent which choices they may make. If you leave this blank, your agent may make any health care choice the law lets you make. You can also edit the Word copy before you sign.
+fields:
+- Limits, if any: agent_limits
+  datatype: area
+  required: false
+---
+id: check answers
+question: Check your answers
+subquestion: You can change an answer before you download your form.
+review:
+- Edit: my_name
+  button: Your name and address · ${ my_name } · ${ my_address }
+- Edit: agent_name
+  button: Your agent · ${ agent_name } · ${ agent_phone } · ${ agent_street }, ${ agent_city_state_zip }
+- Edit: has_backup
+  button: Backup · ${ alternate_name if has_backup else 'None' }
+- Edit: agent_limits
+  button: Limits · ${ agent_limits or 'None' }
+continue button field: review_complete
+---
+attachment:
+  name: Massachusetts health care proxy
+  filename: ma-health-care-proxy
+  variable name: filled_form
+  tagged pdf: True
+  docx template file: ma_health_care_proxy.docx
+  valid formats:
+    - pdf
+    - docx
+---
+id: download
+event: form_download
+question: Download your form
+subquestion: |-
+  [Download the PDF to print](${ filled_form.pdf.url_for() }).
+
+  [Download the Word file to make changes](${ filled_form.docx.url_for() }).
+
+  1. Read the whole form. Print the copy you want to sign. Choose two adult witnesses. Your agent and backup cannot be witnesses.
+  2. Sign and date it while both witnesses watch. If you cannot sign, tell someone to sign for you while you and both witnesses are there.
+  3. Have both witnesses read the witness statement and sign their names.
+  4. Give copies of the signed form to your agent and care team. Keep one for yourself.
+
+  Read the [Massachusetts guide to health care proxies](https://www.mass.gov/info-details/massachusetts-law-about-health-care-proxies-and-living-wills). You can also learn more about [health care proxies from Massachusetts Health Decisions](https://masshealthdecisions.org/health-care-proxy/).
