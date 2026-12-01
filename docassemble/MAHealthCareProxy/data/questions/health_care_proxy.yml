@@ -118,6 +118,7 @@ attachment:
   name: Massachusetts health care proxy
   filename: ma-health-care-proxy
   variable name: filled_form
+  tagged pdf: True
   docx template file: ma_health_care_proxy.docx
   valid formats:
     - pdf
@@ -136,4 +137,4 @@ subquestion: |-
   3. Have both witnesses read the witness statement and sign their names.
   4. Give copies of the signed form to your agent and care team. Keep one for yourself.
 
-  You can learn more about [health care proxies from Massachusetts Health Decisions](https://masshealthdecisions.org/health-care-proxy/).
+  Read the [Massachusetts guide to health care proxies](https://www.mass.gov/info-details/massachusetts-law-about-health-care-proxies-and-living-wills). You can also learn more about [health care proxies from Massachusetts Health Decisions](https://masshealthdecisions.org/health-care-proxy/).
